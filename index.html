@@ -1,0 +1,188 @@
+/*
+Nova Smilez Dental Studio - Single-file React component
+- Tailwind CSS required in host project
+- Uses Tailwind utility classes and a minimal component structure
+- Replace placeholder images and adjust links as needed
+- Contact details / branding prefilled from your previous messages
+  Name: NOVA SMILEZ DENTAL STUDIO
+  Location: MBALENHLE JUNCTION
+  Phone: 0674935609
+  Email: SMILEZNOVA@GMAIL.COM
+  Brand colors: blue (#1E88E5) and grey (#F3F4F6 / #64748B)
+*/
+
+import React, { useState } from "react";
+
+export default function NovaSmilezWebsite() {
+  const [form, setForm] = useState({ name: "", email: "", phone: "", message: "" });
+  const [apmt, setApmt] = useState({ name: "", phone: "", date: "", time: "", service: "" });
+  const [sent, setSent] = useState(null);
+
+  function handleChange(e) {
+    const { name, value } = e.target;
+    setForm((s) => ({ ...s, [name]: value }));
+  }
+
+  function handleApmtChange(e) {
+    const { name, value } = e.target;
+    setApmt((s) => ({ ...s, [name]: value }));
+  }
+
+  function submitContact(e) {
+    e.preventDefault();
+    // Placeholder action: integrate with your email provider or backend
+    setSent("Thanks — we'll get back to you within 24 hours.");
+    setForm({ name: "", email: "", phone: "", message: "" });
+  }
+
+  function submitApmt(e) {
+    e.preventDefault();
+    setSent("Appointment request received. We will call or email to confirm.");
+    setApmt({ name: "", phone: "", date: "", time: "", service: "" });
+  }
+
+  return (
+    <div className="min-h-screen bg-gray-50 text-gray-800">
+      <header className="bg-white shadow">
+        <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+          <div className="flex items-center gap-4">
+            <div className="w-14 h-14 rounded-full bg-gradient-to-br from-blue-500 to-blue-700 flex items-center justify-center text-white font-bold">NS</div>
+            <div>
+              <h1 className="text-lg font-semibold">NOVA SMILEZ DENTAL STUDIO</h1>
+              <p className="text-sm text-gray-500">Mbalenhle Junction — 067 493 5609</p>
+            </div>
+          </div>
+
+          <nav className="hidden md:flex gap-6 items-center text-sm">
+            <a href="#services" className="hover:text-blue-600">Services</a>
+            <a href="#about" className="hover:text-blue-600">About</a>
+            <a href="#team" className="hover:text-blue-600">Team</a>
+            <a href="#contact" className="hover:text-blue-600">Contact</a>
+            <a href="#book" className="bg-blue-600 text-white px-4 py-2 rounded-lg shadow-sm">Book Appointment</a>
+          </nav>
+
+          <div className="md:hidden">
+            {/* mobile menu — for a single-file demo this is intentionally simple */}
+            <details className="relative">
+              <summary className="cursor-pointer px-3 py-2 rounded-md bg-gray-100">Menu</summary>
+              <div className="absolute right-0 mt-2 w-52 bg-white rounded-md shadow-lg p-3 flex flex-col gap-2">
+                <a href="#services">Services</a>
+                <a href="#about">About</a>
+                <a href="#team">Team</a>
+                <a href="#contact">Contact</a>
+                <a href="#book" className="mt-2 bg-blue-600 text-white px-3 py-1 rounded">Book</a>
+              </div>
+            </details>
+          </div>
+        </div>
+      </header>
+
+      <main>
+        <section className="bg-gradient-to-r from-white via-blue-50 to-white">
+          <div className="max-w-6xl mx-auto px-6 py-16 grid md:grid-cols-2 gap-10 items-center">
+            <div>
+              <h2 className="text-3xl md:text-4xl font-extrabold leading-tight">Confident smiles start at Nova.</h2>
+              <p className="mt-4 text-gray-600">Quality dental care in Mbalenhle Junction — family dentistry, cosmetic treatments, emergency care and more. Friendly team, modern equipment, affordable plans.</p>
+
+              <div className="mt-6 flex gap-3">
+                <a href="#book" className="inline-block bg-blue-600 text-white px-5 py-3 rounded-lg font-medium">Book Appointment</a>
+                <a href="#services" className="inline-block px-5 py-3 rounded-lg border border-gray-200">See Services</a>
+              </div>
+
+              <div className="mt-6 grid grid-cols-2 gap-3 text-sm text-gray-700">
+                <div className="bg-white p-3 rounded shadow-sm">
+                  <strong>Hours</strong>
+                  <div className="text-gray-500">Mon — Fri: 8:00 — 17:00</div>
+                </div>
+                <div className="bg-white p-3 rounded shadow-sm">
+                  <strong>Emergency</strong>
+                  <div className="text-gray-500">067 493 5609</div>
+                </div>
+              </div>
+            </div>
+
+            <div className="flex justify-center">
+              <div className="w-full max-w-md rounded-2xl overflow-hidden shadow-lg">
+                {/* Placeholder hero image — replace with professional photo */}
+                <img alt="Confident smile" src="https://images.unsplash.com/photo-1506806732259-39c2d0268443?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=dummy" className="w-full h-72 object-cover" />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="services" className="max-w-6xl mx-auto px-6 py-12">
+          <h3 className="text-2xl font-bold">Our Services</h3>
+          <p className="text-gray-600 mt-2">Comprehensive care for all ages — we focus on comfort and long-term oral health.</p>
+
+          <div className="mt-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {[
+              { title: "General Dentistry", desc: "Exams, fillings, extractions and routine care." },
+              { title: "Cosmetic Dentistry", desc: "Veneers, whitening, smile makeovers." },
+              { title: "Pediatric Dentistry", desc: "Gentle care for children and adolescents." },
+              { title: "Root Canal Therapy", desc: "Pain-relief and tooth-preserving treatments." },
+              { title: "Dental Implants", desc: "Stable, natural-feeling tooth replacement." },
+              { title: "Emergency Dental Care", desc: "Same-day appointments for urgent problems." },
+            ].map((s) => (
+              <article key={s.title} className="bg-white p-5 rounded-lg shadow-sm">
+                <h4 className="font-semibold">{s.title}</h4>
+                <p className="mt-2 text-gray-600 text-sm">{s.desc}</p>
+                <div className="mt-4">
+                  <a className="text-blue-600 text-sm" href="#contact">Request more info →</a>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section id="about" className="bg-white border-t border-b border-gray-100">
+          <div className="max-w-6xl mx-auto px-6 py-12 lg:flex gap-8 items-center">
+            <div className="lg:w-1/2">
+              <h3 className="text-2xl font-bold">About Nova Smilez</h3>
+              <p className="mt-4 text-gray-600">NOVA SMILEZ DENTAL STUDIO is committed to delivering gentle, modern dentistry in a comfortable environment. Our team combines technical expertise with a caring approach — because every smile matters.</p>
+
+              <ul className="mt-4 space-y-2 text-gray-700">
+                <li>• Modern equipment including digital x-ray and sterilisation</li>
+                <li>• Friendly multilingual staff</li>
+                <li>• Payment plans and affordable options</li>
+              </ul>
+            </div>
+
+            <div className="mt-6 lg:mt-0 lg:w-1/2">
+              <div className="rounded-lg overflow-hidden shadow-sm">
+                <img alt="Clinic" src="https://images.unsplash.com/photo-1588774069141-0d1e2f46a1b2?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=dummy" className="w-full h-64 object-cover" />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="team" className="max-w-6xl mx-auto px-6 py-12">
+          <h3 className="text-2xl font-bold">Meet the Team</h3>
+          <p className="text-gray-600 mt-2">Experienced clinicians, assistants and friendly reception staff ready to help.</p>
+
+          <div className="mt-6 grid sm:grid-cols-2 md:grid-cols-3 gap-6">
+            {/* Example team cards — replace with real photos & bios */}
+            {[
+              { name: "Dr. Nova (Principal Dentist)", role: "BDS — General & Cosmetic Dentistry" },
+              { name: "Dr. Peters (Associate)", role: "Endodontics & Restorative" },
+              { name: "Nurse Lungi", role: "Dental Assistant & Sterilisation Lead" },
+            ].map((p) => (
+              <div key={p.name} className="bg-white rounded-lg p-4 text-center shadow-sm">
+                <div className="w-24 h-24 mx-auto rounded-full bg-gray-200 flex items-center justify-center text-xl font-medium">{p.name.split(" ")[0].slice(0,1)}</div>
+                <h4 className="mt-3 font-semibold">{p.name}</h4>
+                <p className="text-sm text-gray-500">{p.role}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section id="book" className="bg-blue-50">
+          <div className="max-w-6xl mx-auto px-6 py-12 lg:grid lg:grid-cols-2 gap-8">
+            <div>
+              <h3 className="text-2xl font-bold">Book an Appointment</h3>
+              <p className="text-gray-600 mt-2">Request a time and we'll confirm by phone or email.</p>
+
+              <form onSubmit={submitApmt} className="mt-6 grid grid-cols-1 gap-3">
+                <input required name="name" value={apmt.name} onChange={handleApmtChange} placeholder="Full name" className="p-3 rounded-md border" />
+                <input required name="phone" value={apmt.phone} onChange={handleApmtChange} placeholder="Phone" className="p-3 rounded-md border" />
+                <input required type="date" name="date" value={apmt.date} onChange={handleApmtChange} className="p-3 rounded-md border" />
+                <input required type="time" name="time" value={apmt.time} onChange={handleApmtChange} className="p-3 rounded-md border" />
